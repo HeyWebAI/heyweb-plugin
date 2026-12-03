@@ -1,0 +1,15 @@
+{
+  "name": "heyweb",
+  "description": "The heyweb plugin: put a website online from your coding agent and let your client change its content by chat.",
+  "owner": {
+    "name": "heyweb.ai",
+    "email": "hello@heyweb.ai"
+  },
+  "plugins": [
+    {
+      "name": "heyweb",
+      "source": "./",
+      "description": "Put a website online with heyweb and keep its folder in step with what your client changes by chat."
+    }
+  ]
+}

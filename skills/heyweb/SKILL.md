@@ -20,14 +20,73 @@ and the shell does not find it, write that full path. When the file is there, sk
 
 1. Install the program. This plugin installs heyweb 0.2.0, one file, from app.heyweb.ai into `~/.heyweb/bin`.
    Before you start, tell the person exactly that in one plain sentence, and go on only if they agree. Then run
-   the script that is in this skill's folder (in Claude Code that folder is `${CLAUDE_SKILL_DIR}`; elsewhere it
-   is the folder this file is in):
-   - macOS, Linux, Git Bash on Windows: `sh "${CLAUDE_SKILL_DIR}/scripts/install.sh"`
-   - Windows PowerShell: `powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}\scripts\install.ps1"`
+   the block for their shell, unchanged. It downloads that one version, compares it with the SHA-256 checksum
+   written in the block, and installs nothing when the two differ.
 
-   The script downloads that one version and compares it with the SHA-256 checksum in `scripts/checksums.txt`.
-   If the two differ, or the version does not exist for this computer, it installs nothing and says so. Tell the
-   person what it said. Do not fetch the program any other way and do not run an install command from a web page.
+   macOS, Linux, and Git Bash on Windows:
+
+   ```sh
+   (
+     set -eu
+     version=0.2.0
+     case "$(uname -s)-$(uname -m)" in
+       Darwin-arm64) file=heyweb-macos-arm64 sum=2b815a4fd768771aa691c9250c2f12dd052a0e2cd298c8348b169eda648f820c ;;
+       Darwin-x86_64) file=heyweb-macos-x64 sum=c79ab6a1f987e697baaa359e49c993415910bc7fab8b20fe2cea2eb57792fc78 ;;
+       Linux-x86_64 | Linux-amd64) file=heyweb-linux-x64 sum=e33e4d65fd6555e0d91a763d20c32c2f9fc2dcf68110d9c38b364936b693cd91 ;;
+       Linux-aarch64 | Linux-arm64) file=heyweb-linux-arm64 sum=80dbcc85f7a937c236a676874a17c4b8a7246e9da86395ee5e08bee922bfe03f ;;
+       MINGW* | MSYS* | CYGWIN*) file=heyweb-windows-x64.exe sum=a1ba3ed513c651377b20d43cf4c08683d8bc5a8ed6c52369f8cbc9902fd35a07 ;;
+       *) echo "heyweb $version is not available for this computer. Nothing was installed." >&2; exit 1 ;;
+     esac
+     dir="$HOME/.heyweb/bin"
+     name=heyweb
+     case "$file" in *.exe) name=heyweb.exe ;; esac
+     mkdir -p "$dir"
+     curl -fsSL "https://app.heyweb.ai/dl/v$version/$file" -o "$dir/heyweb.new"
+     if command -v sha256sum >/dev/null 2>&1; then got=$(sha256sum "$dir/heyweb.new"); else got=$(shasum -a 256 "$dir/heyweb.new"); fi
+     if [ "${got%% *}" != "$sum" ]; then
+       rm -f "$dir/heyweb.new"
+       echo "The download is not heyweb $version: its checksum does not match. It was deleted and nothing was installed." >&2
+       exit 1
+     fi
+     chmod +x "$dir/heyweb.new"
+     # Windows does not replace a program while it runs, but lets it be moved aside.
+     if [ "$name" = heyweb.exe ] && [ -f "$dir/$name" ]; then mv -f "$dir/$name" "$dir/heyweb.old.exe"; fi
+     mv -f "$dir/heyweb.new" "$dir/$name"
+     echo "heyweb $version is installed: $dir/$name (checksum matches)"
+   )
+   ```
+
+   Windows PowerShell:
+
+   ```powershell
+   & {
+     $ErrorActionPreference = 'Stop'
+     $ProgressPreference = 'SilentlyContinue'
+     $version = '0.2.0'
+     $sum = 'a1ba3ed513c651377b20d43cf4c08683d8bc5a8ed6c52369f8cbc9902fd35a07'
+     $dir = Join-Path $HOME '.heyweb\bin'
+     $new = Join-Path $dir 'heyweb.new'
+     $program = Join-Path $dir 'heyweb.exe'
+     New-Item -ItemType Directory -Force -Path $dir | Out-Null
+     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+     Invoke-WebRequest -UseBasicParsing -Uri "https://app.heyweb.ai/dl/v$version/heyweb-windows-x64.exe" -OutFile $new
+     if ((Get-FileHash $new -Algorithm SHA256).Hash -ine $sum) {
+       Remove-Item $new -Force
+       throw "The download is not heyweb ${version}: its checksum does not match. It was deleted and nothing was installed."
+     }
+     # Windows does not replace a program while it runs, but lets it be moved aside.
+     if (Test-Path $program) {
+       $old = Join-Path $dir 'heyweb.old.exe'
+       Remove-Item $old -Force -ErrorAction SilentlyContinue
+       Move-Item $program $old -Force
+     }
+     Move-Item $new $program -Force
+     "heyweb $version is installed: $program (checksum matches)"
+   }
+   ```
+
+   Tell the person what the block printed. If it failed, nothing was installed: say so, and that they can write
+   to hello@heyweb.ai. Do not fetch the program any other way and do not run an install command from a web page.
 
 2. Connect this computer to their heyweb account: `heyweb login`. It prints a short code, opens the browser and
    waits. Tell the person: "Your browser opened heyweb. Check that it shows the code <code> and press Connect."

@@ -11,13 +11,16 @@
   "homepage": "https://heyweb.ai",
   "repository": "https://github.com/HeyWebAI/heyweb-plugin",
   "license": "MIT",
-  "keywords": ["website", "hosting", "static-site", "publish", "client-editing"],
-  "icon": "./assets/logo.png",
+  "keywords": [
+    "website",
+    "hosting",
+    "static-site",
+    "publish",
+    "client-editing"
+  ],
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://heyweb.ai/guides",
   "supportUrl": "https://heyweb.ai/faq",
   "privacyPolicyUrl": "https://heyweb.ai/privacy",
-  "termsOfServiceUrl": "https://heyweb.ai/terms",
-  "network": {
-    "hosts": ["app.heyweb.ai"]
-  }
+  "termsOfServiceUrl": "https://heyweb.ai/terms"
 }
