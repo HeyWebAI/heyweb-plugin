@@ -1,0 +1,3 @@
+# The heyweb program this plugin installs: one named version, one line per system.
+# SHA-256 checksum, then the file's path under https://app.heyweb.ai/dl/
+# install.sh and install.ps1 read the version and the checksum from here and install nothing that does not match.

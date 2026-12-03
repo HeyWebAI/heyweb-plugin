@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "heyweb",
+  "version": "0.1.0",
+  "description": "Put a website online with heyweb and keep its folder in step with what your client changes by chat.",
+  "author": {
+    "name": "heyweb.ai",
+    "email": "hello@heyweb.ai",
+    "url": "https://heyweb.ai"
+  },
+  "homepage": "https://heyweb.ai",
+  "repository": "https://github.com/HeyWebAI/heyweb-plugin",
+  "license": "MIT",
+  "keywords": ["website", "hosting", "static-site", "publish", "client-editing"],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "heyweb",
+        "shortDescription": "Websites your client can edit",
+        "longDescription": "Put a website that is a folder on your computer online with heyweb, and keep that folder in step with what your client changes. Your client changes texts, pictures and list entries by chat on heyweb; the design stays as you built it. This plugin teaches your coding agent the heyweb commands: put a folder online, send your changes, fetch the client's changes, and settle a place both of you changed. It is for designers and developers who build websites with a coding agent. It needs a coding agent that runs on your own computer, because it works through the heyweb program, which it installs after asking you. Client editing works for sites whose text is in the HTML files (plain HTML, Astro, Eleventy, Hugo), not for single-page apps that render in the browser.",
+        "developerName": "Boehler Ventures GmbH",
+        "category": "Developer Tools",
+        "capabilities": ["Put a website online", "Send changes to the live site", "Fetch the client's changes"],
+        "websiteURL": "https://heyweb.ai",
+        "supportURL": "https://heyweb.ai/faq",
+        "privacyPolicyURL": "https://heyweb.ai/privacy",
+        "termsOfServiceURL": "https://heyweb.ai/terms",
+        "defaultPrompt": [
+          "Put the website in this folder online with heyweb.",
+          "Get my client's changes from heyweb into this folder.",
+          "Build a one-page site for a café and put it online with heyweb."
+        ],
+        "brandColor": "#2B6BFF",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "heyweb",
+  "displayName": "heyweb",
+  "version": "0.1.0",
+  "description": "Put a website online with heyweb and keep its folder in step with what your client changes by chat.",
+  "author": {
+    "name": "heyweb.ai",
+    "email": "hello@heyweb.ai",
+    "url": "https://heyweb.ai"
+  },
+  "homepage": "https://heyweb.ai",
+  "repository": "https://github.com/HeyWebAI/heyweb-plugin",
+  "license": "MIT",
+  "keywords": ["website", "hosting", "static-site", "publish", "client-editing"],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://heyweb.ai/guides",
+  "supportUrl": "https://heyweb.ai/faq",
+  "privacyPolicyUrl": "https://heyweb.ai/privacy",
+  "termsOfServiceUrl": "https://heyweb.ai/terms",
+  "network": {
+    "hosts": ["app.heyweb.ai"]
+  }
+}
