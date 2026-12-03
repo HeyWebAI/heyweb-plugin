@@ -15,4 +15,4 @@ When a new version of the heyweb program is out:
 
 If the skill text of the program changes (`apps/cli/src/agent.rs` in the heyweb repository), bring the same change into `skills/heyweb/SKILL.md`, below the setup section.
 
-The logo is in the folder twice: `.claude-plugin/icon.png` is where Claude's directory reads it, `assets/logo.png` is what `plugin.json` names for ChatGPT and Codex.
+The logo is in the folder twice, as the same picture: once in the plugin folder for Claude, where Claude's directory reads it, and once in the assets folder, which the manifest for ChatGPT and Codex names.
